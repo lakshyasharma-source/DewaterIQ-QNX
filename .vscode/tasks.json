@@ -1,0 +1,38 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build QNX IPC",
+      "type": "shell",
+      "command": "bash",
+      "args": [
+        "-c",
+        "source \"$HOME/qnx800/qnxsdp-env.sh\" && make"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [
+        "$gcc"
+      ]
+    },
+    {
+      "label": "Portable protocol tests",
+      "type": "shell",
+      "command": "make",
+      "args": [
+        "host-test"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [
+        "$gcc"
+      ]
+    }
+  ]
+}
