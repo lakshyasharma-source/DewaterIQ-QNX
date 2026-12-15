@@ -1,0 +1,23 @@
+Executed on Linux host, GCC 14.2.0, 15 December 2026.
+These are portable-code checks, not a QNX native IPC execution.
+
+$ make host-test
+PASS: all 13 scenarios x 60 records preserve upstream detector events
+PASS: malformed/nonfinite/invalid frames never refresh freshness or recover link
+PASS: timeout boundary, one-shot alarm, recovery, replay rejection and new sender
+HOST_TESTS_PASSED message_bytes=176 reply_bytes=76
+Exit status: 0
+
+Initial sanitizer invocation could not finish LeakSanitizer because this hosted environment runs under ptrace. The diagnostic stated that LeakSanitizer does not work under ptrace. AddressSanitizer and UndefinedBehaviorSanitizer were rerun with only leak detection disabled:
+
+$ ASAN_OPTIONS=detect_leaks=0 make host-sanitize
+./build/host/test_protocol_sanitize
+PASS: all 13 scenarios x 60 records preserve upstream detector events
+PASS: malformed/nonfinite/invalid frames never refresh freshness or recover link
+PASS: timeout boundary, one-shot alarm, recovery, replay rejection and new sender
+HOST_TESTS_PASSED message_bytes=176 reply_bytes=76
+
+Exit status: 0
+
+$ sh -n run_demo.sh
+Exit status: 0

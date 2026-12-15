@@ -1,0 +1,5 @@
+build/
+*.o
+embedded/dewateriq_sim
+evidence/*.log
+evidence/*.ndjson
