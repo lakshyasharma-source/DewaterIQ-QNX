@@ -1,0 +1,13 @@
+QNX SDK build output supplied by the project owner on 15 December 2026.
+The SDK compiler targets reported QNX GCC 12.2.0.
+
+$ make
+mkdir -p build/qnx
+qcc -Vgcc_ntox86_64 -std=c11 -D_QNX_SOURCE -O2 -g -Wall -Wextra -Wpedantic -Werror -Iembedded/include -Iqnx -o build/qnx/diq_monitor qnx/monitor.c qnx/protocol.c embedded/src/simulator.c embedded/src/detector.c -lm
+mkdir -p build/qnx
+qcc -Vgcc_ntox86_64 -std=c11 -D_QNX_SOURCE -O2 -g -Wall -Wextra -Wpedantic -Werror -Iembedded/include -Iqnx -o build/qnx/diq_acquire qnx/acquire.c qnx/protocol.c embedded/src/simulator.c embedded/src/detector.c embedded/src/telemetry.c -lm
+mkdir -p build/qnx
+qcc -Vgcc_ntox86_64 -std=c11 -D_QNX_SOURCE -O2 -g -Wall -Wextra -Wpedantic -Werror -Iembedded/include -Iqnx -o build/qnx/dewateriq_sim embedded/src/main.c embedded/src/simulator.c embedded/src/detector.c embedded/src/telemetry.c -lm
+
+The two native IPC executables were then copied to the QNX guest and used in
+the passing run recorded in qnx-demo-console.txt.
