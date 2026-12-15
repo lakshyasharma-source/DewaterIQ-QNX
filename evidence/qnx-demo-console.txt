@@ -1,0 +1,23 @@
+Native QNX demo output supplied by the project owner on 15 December 2026.
+Executed remotely on the running QNX 8.0.0 x86_64 guest:
+
+$ ssh root@172.31.1.201 'sh /data/run_demo.sh'
+Starting two QNX processes; evidence: /data/dewateriq-run-20261215-151552-770069
+Sending 60 bearing-scenario messages; rejecting one invalid sample; pausing for 2.2 seconds.
+MONITOR_READY pid=823318 channel=1 timeout_ms=1000 data_source=synthetic
+SAMPLE_REJECTED reason=sensor_invalid last_valid_seq=9
+SEQUENCE_GAP skipped=1
+COMMS_LOSS age_ms=1001 state=STALE advisory=HOLD_DATA_STALE
+RECOVERED seq=26 state=FRESH
+MONITOR_SUMMARY accepted=59 rejected=1 timeouts=1 recoveries=1
+ACQUIRE_START pid=835607 scenario=bearing samples=60 period_ms=100 data_source=synthetic
+INJECT_INVALID seq=10
+EXPECTED_REJECTION seq=10
+INJECT_PAUSE after=25 pause_ms=2200
+ACQUIRE_SUMMARY accepted=59 expected_rejections=1
+QNX_DEMO_PASSED
+Logs and 59 telemetry records saved in /data/dewateriq-run-20261215-151552-770069
+
+The full monitor/acquisition logs, system.txt, telemetry.ndjson and result.txt
+remain in the above directory on the project owner's QNX guest. This file is
+the observed console transcript, rather than a generated example log.
