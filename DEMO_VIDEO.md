@@ -1,4 +1,15 @@
-# Demo recording guide
+# Demo video
+
+[![Watch the DewaterIQ QNX demonstration](https://img.youtube.com/vi/thsdzrPmh4c/hqdefault.jpg)](https://youtu.be/thsdzrPmh4c)
+
+- [Watch the public YouTube demo](https://youtu.be/thsdzrPmh4c) (2 minutes 14 seconds).
+- [Download the MP4 demonstration](DewaterIQ_QNX_Demo.mp4).
+
+The video shows the native QNX 8.0.0 x86_64/QEMU run, invalid-sample rejection,
+stale-data detection and recovery, and the resulting logs and telemetry.
+The equipment data is synthetic; the HOLD state is advisory.
+
+## Recording guide
 
 Use this sequence after the native QNX build and run_demo.sh pass.
 Target length: 2 minutes 30 seconds.
